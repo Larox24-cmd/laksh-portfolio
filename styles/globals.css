@@ -3,3 +3,59 @@
 @tailwind utilities;
 
 /* Your custom styles here */
+
+@keyframes aurora-glide {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.aurora-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -20;
+  background-size: 200% 200%;
+  animation: aurora-glide 24s ease-in-out infinite;
+}
+
+.aurora-stage-overlay {
+  position: fixed;
+  inset: -20%;
+  z-index: -10;
+  filter: blur(160px);
+  opacity: 0.85;
+  pointer-events: none;
+  animation: aurora-glide 28s ease-in-out infinite;
+}
+
+.aurora-text {
+  background-size: 200% 200%;
+  animation: gradient-shift 12s ease-in-out infinite;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

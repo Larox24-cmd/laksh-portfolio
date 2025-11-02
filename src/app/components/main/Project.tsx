@@ -1,57 +1,98 @@
+"use client";
+
 import React from 'react';
+import { Carousel, Card } from '@/components/ui/apple-cards-carousel';
+
+const projectCards = [
+  {
+    category: 'Automation',
+    title: 'IoT-Controlled Switch Platform',
+    src: 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop',
+    content: (
+      <>
+        <p>
+          Built a secure web dashboard that orchestrates an IoT switching hub so facilities teams can stage lighting and power loads from anywhere.
+        </p>
+        <ul className="space-y-2 text-zinc-600 dark:text-zinc-300">
+          <li className="flex gap-3">
+            <span className="mt-1 inline-flex h-2 w-2 flex-shrink-0 rounded-full bg-teal-500" />
+            Optimized schedules with MQTT feedback loops that reduced idle energy consumption by 18% in pilot tests.
+          </li>
+          <li className="flex gap-3">
+            <span className="mt-1 inline-flex h-2 w-2 flex-shrink-0 rounded-full bg-teal-500" />
+            Designed safety interlocks and overrides for on-site technicians using responsive web components.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    category: 'Human-Centered Design',
+    title: 'Barnyard Beats Learning Cube',
+    src: 'https://images.unsplash.com/photo-1516632664305-eda5ebf75a32?q=80&w=1600&auto=format&fit=crop',
+    content: (
+      <>
+        <p>
+          Engineered a durable, preschool-proof sound cube with custom PCBs and capacitive animal panels that teach cause-and-effect.
+        </p>
+        <ul className="space-y-2 text-zinc-600 dark:text-zinc-300">
+          <li className="flex gap-3">
+            <span className="mt-1 inline-flex h-2 w-2 flex-shrink-0 rounded-full bg-fuchsia-500" />
+            Embedded audio and haptic cues delighted students during Quartz Hill Elementary demo day.
+          </li>
+          <li className="flex gap-3">
+            <span className="mt-1 inline-flex h-2 w-2 flex-shrink-0 rounded-full bg-fuchsia-500" />
+            Documented fabrication process and curriculum tie-ins for teachers adopting the kit.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    category: 'Industrial Robotics',
+    title: 'ROS Motor Control Experiments',
+    src: 'https://images.unsplash.com/photo-1580894897200-7e600bf44184?q=80&w=1600&auto=format&fit=crop',
+    content: (
+      <>
+        <p>
+          Prototyped ROS2 pipelines at Master Linque Automation to choreograph ABB and FANUC arms with mixed servo and stepper stacks.
+        </p>
+        <ul className="space-y-2 text-zinc-600 dark:text-zinc-300">
+          <li className="flex gap-3">
+            <span className="mt-1 inline-flex h-2 w-2 flex-shrink-0 rounded-full bg-sky-500" />
+            Integrated encoder, IMU, and force-torque sensing for adaptive grip tuning and collision awareness.
+          </li>
+          <li className="flex gap-3">
+            <span className="mt-1 inline-flex h-2 w-2 flex-shrink-0 rounded-full bg-sky-500" />
+            Authored deployment playbooks that shortened cell bring-up time by 30% for the automation team.
+          </li>
+        </ul>
+      </>
+    ),
+  },
+];
 
 function Project() {
+  const cards = projectCards.map((card, index) => (
+    <Card key={card.title} card={card} index={index} layout />
+  ));
+
   return (
-    <div className='flex items-center justify-center min-h-screen py-12 px-4'>
-      <div className='w-full max-w-7xl'>
-        <h1 className='text-5xl font-bold mb-6'>Projects</h1>
-        <div className='space-y-10'>
-          {/* Project 1 */}
-          <div className='bg-gray-100 p-8 rounded-lg shadow-md'>
-            <h2 className='text-3xl font-semibold mb-4'>Robotic Arm Control System</h2>
-            <p className='text-lg'>
-              Developed a robotic arm system using Arduino and various sensors for precise automation tasks. This project integrated mechanical engineering principles with software development, employing C++ to program the robotic movements and control.
-            </p>
-            <p className='mt-4'>
-              The project demonstrated real-world applications in industrial settings, showcasing how robotics can streamline processes with minimal human intervention.
-            </p>
-          </div>
-
-          {/* Project 2 */}
-          <div className='bg-gray-100 p-8 rounded-lg shadow-md'>
-            <h2 className='text-3xl font-semibold mb-4'>Home Automation System</h2>
-            <p className='text-lg'>
-              Created a comprehensive home automation system using Python and a PLC to manage household devices and optimize energy use. The project featured integration with mobile and web applications, allowing remote monitoring and control.
-            </p>
-            <p className='mt-4'>
-              This solution showcased my skills in both software development and control automation, providing a seamless user experience and significant energy efficiency improvements.
-            </p>
-          </div>
-
-          {/* Project 3 */}
-          <div className='bg-gray-100 p-8 rounded-lg shadow-md'>
-            <h2 className='text-3xl font-semibold mb-4'>Interactive Game Development</h2>
-            <p className='text-lg'>
-              Designed and developed an interactive game from scratch, using C++ and a game development framework. This project highlighted my ability to work on the full development cycle, from ideation and programming to testing and deployment.
-            </p>
-            <p className='mt-4'>
-              The game focused on problem-solving and quick decision-making, demonstrating my understanding of algorithms and player experience optimization.
-            </p>
-          </div>
-
-          {/* Project 4 */}
-          <div className='bg-gray-100 p-8 rounded-lg shadow-md'>
-            <h2 className='text-3xl font-semibold mb-4'>Web Application for Task Management</h2>
-            <p className='text-lg'>
-              Developed a task management web app using React and Node.js, featuring user authentication, task prioritization, and data visualization. This project helped showcase my skills in modern web development and full-stack programming.
-            </p>
-            <p className='mt-4'>
-              I implemented responsive design principles to ensure the app worked well on both desktop and mobile devices, focusing on user experience and performance optimization.
-            </p>
-          </div>
+    <section className="w-full px-4 py-24">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-12">
+        <div className="text-center">
+          <p className="font-mono text-sm uppercase tracking-[0.4em] text-zinc-200">Spotlight</p>
+          <h2 className="mt-3 text-3xl font-semibold text-white drop-shadow-lg md:text-5xl">
+            Prototypes that connect robotics research to real environments.
+          </h2>
+          <p className="mx-auto mt-4 max-w-3xl text-lg text-zinc-100/80">
+            Swipe through the systems I am most proud of—from connected infrastructure to industrial arm experiments—and explore the impact hidden behind each build.
+          </p>
         </div>
+
+        <Carousel items={cards} className="mx-auto w-full max-w-5xl" />
       </div>
-    </div>
+    </section>
   );
 }
 
