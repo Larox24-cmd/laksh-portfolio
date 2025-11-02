@@ -3,3 +3,31 @@
 @tailwind utilities;
 
 /* Your custom styles here */
+
+@keyframes aurora-glide {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.aurora-backdrop {
+  position: absolute;
+  inset: 0;
+  opacity: 0.9;
+  filter: saturate(120%);
+  background-size: 180% 180%;
+  animation: aurora-glide 18s ease-in-out infinite;
+}
+
+.aurora-overlay {
+  position: absolute;
+  inset: -20%;
+  filter: blur(120px);
+  opacity: 0.8;
+}

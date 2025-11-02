@@ -37,6 +37,32 @@ const sections = [
   { id: 'experience', title: 'Experience' },
 ];
 
+const auroraBackdrops: Record<string, string> = {
+  aboutme:
+    'linear-gradient(135deg, rgba(16, 185, 129, 0.35) 0%, rgba(56, 189, 248, 0.35) 45%, rgba(99, 102, 241, 0.4) 100%)',
+  projects:
+    'linear-gradient(135deg, rgba(59, 130, 246, 0.35) 0%, rgba(190, 242, 100, 0.35) 50%, rgba(129, 140, 248, 0.4) 100%)',
+  skills:
+    'linear-gradient(135deg, rgba(249, 115, 22, 0.35) 0%, rgba(236, 72, 153, 0.35) 50%, rgba(59, 130, 246, 0.4) 100%)',
+  resume:
+    'linear-gradient(135deg, rgba(34, 211, 238, 0.35) 0%, rgba(165, 180, 252, 0.35) 50%, rgba(59, 130, 246, 0.4) 100%)',
+  experience:
+    'linear-gradient(135deg, rgba(249, 168, 212, 0.35) 0%, rgba(96, 165, 250, 0.35) 45%, rgba(45, 212, 191, 0.4) 100%)',
+};
+
+const auroraOverlays: Record<string, string> = {
+  aboutme:
+    'radial-gradient(circle at 20% 20%, rgba(125, 211, 252, 0.25), transparent 55%), radial-gradient(circle at 80% 30%, rgba(196, 181, 253, 0.25), transparent 60%)',
+  projects:
+    'radial-gradient(circle at 15% 25%, rgba(110, 231, 183, 0.25), transparent 60%), radial-gradient(circle at 70% 80%, rgba(147, 197, 253, 0.25), transparent 55%)',
+  skills:
+    'radial-gradient(circle at 25% 75%, rgba(253, 186, 116, 0.25), transparent 60%), radial-gradient(circle at 85% 30%, rgba(244, 114, 182, 0.25), transparent 55%)',
+  resume:
+    'radial-gradient(circle at 35% 30%, rgba(165, 180, 252, 0.25), transparent 65%), radial-gradient(circle at 70% 70%, rgba(45, 212, 191, 0.25), transparent 60%)',
+  experience:
+    'radial-gradient(circle at 20% 70%, rgba(244, 114, 182, 0.25), transparent 60%), radial-gradient(circle at 75% 25%, rgba(165, 180, 252, 0.25), transparent 55%)',
+};
+
 export default function Home() {
   const [activeSection, setActiveSection] = useState('');
   const { isDarkMode, toggleTheme } = useTheme();
@@ -152,38 +178,53 @@ export default function Home() {
           <section id="home" className="min-h-screen flex flex-col items-center justify-center p-24">
             <div className="flex flex-col justify-center items-center mb-10 md:flex-row">
               <div className="mb-4 md:mb-0 md:mr-4 home-left flex flex-col justify-center space-y-5 in-view">
-                <div className='text-8xl md:text-8xl lg:text-8xl font-bold font-mono text-translucent'>
-                  <span className="animate-text bg-gradient-to-r from-teal-500 via-purple-500 to-orange-500 bg-clip-text text-transparent animate-gradient-x">
+                <div className='text-6xl md:text-7xl lg:text-8xl font-bold font-mono text-translucent text-center md:text-left'>
+                  <span
+                    className={cn(
+                      'tracking-tight drop-shadow-xl transition-colors duration-500',
+                      isDarkMode ? 'text-white' : 'text-zinc-900'
+                    )}
+                  >
                     LAKSHANAND SUGUMAR
                   </span>
                 </div>
                 <div className='font-mono text-5xl md:text-6xl lg:text-7xl'>
-                  <TypewriterEffect  
-                    words={phrases.map(phrase => phrase.text)} 
+                  <TypewriterEffect
+                    words={phrases.map(phrase => phrase.text)}
                     className="text-4xl font-bold"
                     cursorClassName="bg-red-500"
                   />
                 </div>
-              </div>  
-          
+              </div>
+
             </div>
           </section>
 
-          <section id="aboutme" className="min-h-screen flex items-center justify-center">
-            <AboutMe />
-          </section>
-          <section id="projects" className="min-h-screen flex items-center justify-center">
-            <Project />
-          </section>
-          <section id="skills" className="min-h-screen flex items-center justify-center">
-            <Skills />
-          </section>
-          <section id="resume" className="min-h-screen flex items-center justify-center">
-            <Resume />
-          </section>
-          <section id="experience" className="min-h-screen flex items-center justify-center">
-            <Experience />
-          </section>
+          {sections
+            .filter((section) => section.id !== 'home')
+            .map((section) => (
+              <section
+                key={section.id}
+                id={section.id}
+                className="relative min-h-screen flex items-center justify-center overflow-hidden"
+              >
+                <div
+                  className="aurora-backdrop"
+                  style={{ backgroundImage: auroraBackdrops[section.id] ?? auroraBackdrops.aboutme }}
+                />
+                <div
+                  className="aurora-overlay"
+                  style={{ background: auroraOverlays[section.id] ?? auroraOverlays.aboutme }}
+                />
+                <div className="relative z-10 flex w-full items-center justify-center px-6 py-16">
+                  {section.id === 'aboutme' && <AboutMe />}
+                  {section.id === 'projects' && <Project />}
+                  {section.id === 'skills' && <Skills />}
+                  {section.id === 'resume' && <Resume />}
+                  {section.id === 'experience' && <Experience />}
+                </div>
+              </section>
+            ))}
         </div>
 
         {/* Navigation Bar at the bottom */}

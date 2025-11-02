@@ -1,40 +1,62 @@
-import React from 'react'
-import BitmojiAnimation from '../ui/front-face'
+import React from 'react';
+import BitmojiAnimation from '../ui/front-face';
+
+const interests = [
+  "Embedded systems & real-time control",
+  "Industrial robotics & automation",
+  "Mentoring first-year engineers",
+  "Staying active with cricket and badminton",
+];
 
 function AboutMe() {
   return (
-    <div className='flex items-center justify-center min-h-screen py-12 px-4'>
-      <div className='flex w-full max-w-7xl'>
-        <div className='flex flex-col w-1/3 pr-8'>
-          <h1 className='text-5xl font-bold mb-4'>About Me</h1>
-          <div className='w-40 h-40'> {/* Adjust size as needed */}
+    <section className="w-full px-4 py-20">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-12 rounded-3xl border border-zinc-200 bg-white/80 p-8 shadow-xl backdrop-blur dark:border-zinc-700 dark:bg-zinc-900/70 md:flex-row md:p-14">
+        <div className="flex w-full flex-col items-center justify-center gap-6 md:w-1/3">
+          <div className="w-36 drop-shadow-xl md:w-48">
             <BitmojiAnimation />
           </div>
+          <div className="text-center font-mono text-sm uppercase tracking-[0.3em] text-teal-600 dark:text-teal-300">
+            Robotics Student · Builder · Mentor
+          </div>
         </div>
-        <div className='bg-blue-100 p-10 rounded-lg flex-1 max-h-[32rem] overflow-y-auto'>
-          <div className="flex flex-col items-start">
-            <p className='text-xl font-mono'>
-           {"  I'm Lakshanand Sugumar, a sophomore Robotics Engineering student at Arizona State University with a deep interest in emerging technologies, particularly in the fields of robotics and automation. I'm always driven to learn and apply new knowledge, especially when it comes to integrating technology to solve complex problems."} </p>
-            <p className='text-xl font-mono mt-6'>
-          {"As a self-taught automation engineer, I have a strong understanding of PLC systems, control automation, and process optimization. My expertise spans across app development, website development, game creation, and programming in languages such as C, C++, and Python. I've applied my knowledge of automation and coding to develop various systems and applications that streamline processes and enhance efficiency."}
-            </p>
-            <p className='text-xl font-mono mt-6'>
-              {"I am also experienced in working with Arduino to design intelligent systems that interact with the physical world, creating solutions that bridge the gap between software and hardware. I'm passionate about exploring how automation and robotics can be applied to improve everyday life and industrial processes."}
-            </p>
-            <p className='text-xl font-mono mt-6'>
-              {"Outside of my technical endeavors, I'm actively involved in sports, excelling in both cricket and badminton. Staying active helps me maintain a well-rounded lifestyle. I also enjoy driving, which gives me a sense of adventure and freedom."}
-            </p>
-            <p className='text-xl font-mono mt-6'>
-              {"Currently, I serve as a Teaching Assistant for ASU 101, where I mentor first-year students and help them adapt to university life. Through this role, I've developed strong leadership and communication skills, which complement my technical expertise."}
-            </p>
-            <p className='text-xl font-mono mt-6'>
-              {"I'm constantly looking for opportunities to grow and apply my skills in innovative ways, and I'm excited to contribute to the future of robotics and automation through my ongoing learning and work."}
-            </p>
+
+        <div className="flex flex-1 flex-col gap-6">
+          <div>
+            <h2 className="font-mono text-sm uppercase tracking-[0.4em] text-zinc-500 dark:text-zinc-400">
+              About Me
+            </h2>
+            <h3 className="mt-2 font-mono text-3xl font-semibold text-zinc-900 dark:text-zinc-50 md:text-4xl">
+              Turning curiosity into practical robotic solutions.
+            </h3>
+          </div>
+
+          <p className="text-lg leading-relaxed text-zinc-700 dark:text-zinc-200">
+            I’m <span className="font-semibold">Lakshanand Sugumar</span>, a sophomore pursuing a B.S.E. in Robotics Engineering at Arizona State University. My passion lives at the intersection of hardware and software—guiding interdisciplinary teams, integrating sensors and actuators, and delivering automation that makes a measurable impact.
+          </p>
+
+          <p className="text-lg leading-relaxed text-zinc-700 dark:text-zinc-200">
+            From developing PLC-driven automation cells to crafting custom PCB experiences for the classroom, I thrive when I can iterate quickly and share what I learn. Whether it’s refining ROS control loops, mentoring incoming engineers, or experimenting with new fabrication techniques, I’m committed to building systems that are both innovative and accessible.
+          </p>
+
+          <div>
+            <h4 className="font-semibold text-zinc-900 dark:text-zinc-100">A few things currently inspiring me:</h4>
+            <ul className="mt-3 grid grid-cols-1 gap-3 text-zinc-700 dark:text-zinc-300 sm:grid-cols-2">
+              {interests.map((interest) => (
+                <li
+                  key={interest}
+                  className="flex items-center gap-3 rounded-xl border border-zinc-200 bg-zinc-50/70 px-4 py-3 text-sm font-medium shadow-sm dark:border-zinc-700 dark:bg-zinc-800/70"
+                >
+                  <span className="inline-flex h-2 w-2 rounded-full bg-teal-500" />
+                  {interest}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
-    </div>
-  )
+    </section>
+  );
 }
 
-export default AboutMe
+export default AboutMe;
